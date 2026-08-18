@@ -111,3 +111,45 @@ if __name__ == "__main__":
     print("Tasodifiy jumla:", generate_random_sentence(4))
     print("Tanga tashlash statistikasi:", simulate_coin_flips(50))
     print("Dastur muvaffaqiyatli yakunlandi!")
+
+
+
+
+
+import random
+
+# Oldingi 50 qator kod shu yerda tugagan deb faraz qilamiz
+# Kerakli tasodifiy vazifalar ro'yxati
+vazifalar = [
+    "Foydalanuvchiga salom yo'llash",
+    "Tasodifiy sonni ekranga chiqarish",
+    "Matnni teskari qilish",
+    "Yangi tasodifiy rang tanlash",
+    "Hisob-kitob qilish",
+]
+
+# Tasodifiy vazifa tanlaymiz
+tanlangan_vazifa = random.choice(vazifalar)
+print(f"Tanlangan vazifa: {tanlangan_vazifa}")
+
+# Tasodifiy vazifani bajarish qismi
+if tanlangan_vazifa == "Foydalanuvchiga salom yo'llash":
+  ism = random.choice(["Ali", "Vali", "Olim", "Zarina"])
+  print(f"Salom, {ism}!")
+
+elif tanlangan_vazifa == "Tasodifiy sonni ekranga chiqarish":
+  tasodifiy_son = random.randint(1, 100)
+  print(f"Sizning tasodifiy soningiz: {tasodifiy_son}")
+
+elif tanlangan_vazifa == "Matnni teskari qilish":
+  matn = random.choice(["Python", "Dasturlash", "Random", "Kod"])
+  print(f"Teskari matn: {matn[::-1]}")
+
+elif tanlangan_vazifa == "Yangi tasodifiy rang tanlash":
+  ranglar = ["Qizil", "Yashil", "Ko'p", "Sariq"]
+  print(f"Tanlangan rang: {random.choice(ranglar)}")
+
+else:
+  son1 = random.randint(1, 10)
+  son2 = random.randint(1, 10)
+  print(f"{son1} va {son2} yig'indisi: {son1 + son2}")
