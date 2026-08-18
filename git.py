@@ -1,8 +1,6 @@
-# 1-qator: Modulni chaqiramiz
 import random
 import time
 
-# 2-30-qatorlar: Asosiy sozlamalar va funksiyalar
 APP_NAME = "Random Master 300"
 VERSION = "1.0.0"
 
@@ -13,7 +11,7 @@ def print_header():
     print("=" * 40)
 
 
-# 31-60-qatorlar: Tasodifiy sonlar generatori
+# Tasodifiy butun sonlar
 def generate_random_integers(count=10):
     results = []
     for _ in range(count):
@@ -21,6 +19,7 @@ def generate_random_integers(count=10):
     return results
 
 
+# Tasodifiy o'nlik sonlar
 def generate_random_floats(count=5):
     results = []
     for _ in range(count):
@@ -28,7 +27,7 @@ def generate_random_floats(count=5):
     return results
 
 
-# 61-90-qatorlar: Tasodifiy tanlovlar
+# Tasodifiy tanlov
 def pick_random_item(items_list):
     if not items_list:
         return None
@@ -41,27 +40,27 @@ def shuffle_my_list(items_list):
     return shuffled
 
 
-# 91-120-qatorlar: Parol generatori
+# Parol generatori
 def generate_secure_password(length=12):
     chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*"
     password = "".join(random.choice(chars) for _ in range(length))
     return password
 
 
-# 121-150-qatorlar: Tasodifiy ranglar
+# Tasodifiy rang
 def random_hex_color():
     color = "#{:06x}".format(random.randint(0, 0xFFFFFF))
     return color
 
 
-# 151-180-qatorlar: Tasodifiy koordinatalar
+# Tasodifiy GPS
 def random_gps_coords():
     lat = round(random.uniform(-90.0, 90.0), 6)
     lon = round(random.uniform(-180.0, 180.0), 6)
     return (lat, lon)
 
 
-# 181-210-qatorlar: Tasodifiy matn qismlari
+# Tasodifiy matn
 WORDS_POOL = [
     "olma",
     "anor",
@@ -81,75 +80,82 @@ def generate_random_sentence(word_count=5):
     return " ".join(chosen).capitalize() + "."
 
 
-# 211-240-qatorlar: Statistika va ehtimollik
+# Tanga tashlash statistikasi
 def simulate_coin_flips(flips=100):
-    outcasts = {"Bosh": 0, " Quyruq": 0}
+    # XATO TUZATILDI: " Quyruq" -> "Quyruq"
+    outcasts = {
+        "Bosh": 0,
+        "Quyruq": 0
+    }
+
     for _ in range(flips):
         res = random.choice(["Bosh", "Quyruq"])
         outcasts[res] += 1
+
     return outcasts
 
 
-# 241-270-qatorlar: Tasodifiy viktorina elementlari
+# Tasodifiy viktorina
 def get_random_quiz_question():
     questions = [
         {"q": "Python qaysi yilda yaratilgan?", "a": "1991"},
         {"q": "2 + 2 * 2 nechchi bo'ladi?", "a": "6"},
         {"q": "Yer sharining necha foizi suv?", "a": "71"},
     ]
+
     return random.choice(questions)
 
 
-# 271-300-qatorlar: Dasturning asosiy ishga tushish qismi
+# Asosiy dastur
 if __name__ == "__main__":
     print_header()
+
     print("Tasodifiy butun sonlar:", generate_random_integers(5))
     print("Tasodifiy o'nlik sonlar:", generate_random_floats(3))
     print("Tasodifiy parol:", generate_secure_password(10))
     print("Tasodifiy rang:", random_hex_color())
     print("Tasodifiy GPS:", random_gps_coords())
     print("Tasodifiy jumla:", generate_random_sentence(4))
-    print("Tanga tashlash statistikasi:", simulate_coin_flips(50))
-    print("Dastur muvaffaqiyatli yakunlandi!")
+    print("Tanga tashlash statistikasi:", simulate_coin_flips())
 
+    print("\n--- Tasodifiy vazifa ---")
 
+    vazifalar = [
+        "Foydalanuvchiga salom yo'llash",
+        "Tasodifiy sonni ekranga chiqarish",
+        "Matnni teskari qilish",
+        "Yangi tasodifiy rang tanlash",
+        "Hisob-kitob qilish",
+    ]
 
+    tanlangan_vazifa = random.choice(vazifalar)
 
+    print(f"Tanlangan vazifa: {tanlangan_vazifa}")
 
-import random
+    if tanlangan_vazifa == "Foydalanuvchiga salom yo'llash":
+        ism = random.choice(["Ali", "Vali", "Olim", "Zarina"])
+        print(f"Salom, {ism}!")
 
-# Oldingi 50 qator kod shu yerda tugagan deb faraz qilamiz
-# Kerakli tasodifiy vazifalar ro'yxati
-vazifalar = [
-    "Foydalanuvchiga salom yo'llash",
-    "Tasodifiy sonni ekranga chiqarish",
-    "Matnni teskari qilish",
-    "Yangi tasodifiy rang tanlash",
-    "Hisob-kitob qilish",
-]
+    elif tanlangan_vazifa == "Tasodifiy sonni ekranga chiqarish":
+        tasodifiy_son = random.randint(1, 100)
+        print(f"Sizning tasodifiy soningiz: {tasodifiy_son}")
 
-# Tasodifiy vazifa tanlaymiz
-tanlangan_vazifa = random.choice(vazifalar)
-print(f"Tanlangan vazifa: {tanlangan_vazifa}")
+    elif tanlangan_vazifa == "Matnni teskari qilish":
+        matn = random.choice(["Python", "Dasturlash", "Random", "Kod"])
+        print(f"Teskari matn: {matn[::-1]}")
 
-# Tasodifiy vazifani bajarish qismi
-if tanlangan_vazifa == "Foydalanuvchiga salom yo'llash":
-  ism = random.choice(["Ali", "Vali", "Olim", "Zarina"])
-  print(f"Salom, {ism}!")
+    elif tanlangan_vazifa == "Yangi tasodifiy rang tanlash":
+        ranglar = ["Qizil", "Yashil", "Ko'k", "Sariq"]
+        print(f"Tanlangan rang: {random.choice(ranglar)}")
 
-elif tanlangan_vazifa == "Tasodifiy sonni ekranga chiqarish":
-  tasodifiy_son = random.randint(1, 100)
-  print(f"Sizning tasodifiy soningiz: {tasodifiy_son}")
+    else:
+        son1 = random.randint(1, 10)
+        son2 = random.randint(1, 10)
+        print(f"{son1} va {son2} yig'indisi: {son1 + son2}")
 
-elif tanlangan_vazifa == "Matnni teskari qilish":
-  matn = random.choice(["Python", "Dasturlash", "Random", "Kod"])
-  print(f"Teskari matn: {matn[::-1]}")
-
-elif tanlangan_vazifa == "Yangi tasodifiy rang tanlash":
-  ranglar = ["Qizil", "Yashil", "Ko'p", "Sariq"]
-  print(f"Tanlangan rang: {random.choice(ranglar)}")
-
-else:
-  son1 = random.randint(1, 10)
-  son2 = random.randint(1, 10)
-  print(f"{son1} va {son2} yig'indisi: {son1 + son2}")
+    print("\nDastur muvaffaqiyatli yakunlandi!")
+    
+    
+    
+    
+    print("Hello  World")
